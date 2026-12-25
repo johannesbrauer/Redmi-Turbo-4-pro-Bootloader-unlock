@@ -4,9 +4,14 @@ Tested successfully on **Redmi Turbo 4 Pro** (`onyx`, `25053RT47C`, SM8735), sta
 
 These steps use **LSPrivilege temporary root** and can be done manually with the `adb`/`fastboot` commands below or automated with `./unlocking.sh`. The script is interactive, refuses non-`onyx` devices, runs the checks and recovery described below, never runs a full firmware package flash, and never locks the bootloader. The procedure is specific to this model, but should also work on other or newer software versions as long as temporary root can be gained and the anti-rollback (ARB) values are compatible (see section 6).
 
-The scripts, this guide, and the reference hashes are in this repository. The small referenced binaries (`abl.elf`, `gpt_both4.bin`, `original_gpt_both4.bin`, `Unlocking-SM8735.img`, and `newOS_abl.elf`) are provided as release assets. Stock `abl_a.img` and `abl_b.img` backups are created from your phone below and are not published. HyperOS firmware packages are not redistributed here; download a matching stock package for `onyx` from [Xiaomi Firmware Updater](https://xmfirmwareupdater.com/hyperos/onyx/), a third-party archive of official Xiaomi firmware. The commands use the filenames directly and assume the downloaded files are together.
+The scripts, this guide, and the reference hashes are in this repository. The binaries are not hosted here; obtain them from the original Chinese repository as noted below. Stock `abl_a.img` and `abl_b.img` backups are created from your phone below and are not published. HyperOS firmware packages are not redistributed here; download a matching stock package for `onyx` from [Xiaomi Firmware Updater](https://xmfirmwareupdater.com/hyperos/onyx/), a third-party archive of official Xiaomi firmware. The commands use the filenames directly and assume the downloaded files are together.
 
 This project was inspired by the Chinese SM8735 unlock repository, [2026-Xiaomi-Bootloader-Unlock-Tool-by-JiGuang](https://github.com/c8e-3d1a/2026-Xiaomi-Bootloader-Unlock-Tool-by-JiGuang---Support-8E5-8E-8G3-8G2-8sG4-8sG3-MTK-X9-X8-). The same general steps should also work on other devices that have a leaked engineering ABL or a leaked engineering ROM, provided the model and product checks, partition size, file hashes, verifier assumptions, temporary-root method, and anti-rollback values are validated for that device first. The `unlocking.sh` script in this repository is specific to `onyx` and must not be used unchanged on another model.
+
+> [!WARNING]
+> **BINARIES NOT HOSTED HERE**
+>
+> The binary files are not included in this repository or its releases, since redistributing them could risk a takedown of my GitHub account. Download them from the [original Chinese repository](https://github.com/c8e-3d1a/2026-Xiaomi-Bootloader-Unlock-Tool-by-JiGuang---Support-8E5-8E-8G3-8G2-8sG4-8sG3-MTK-X9-X8-). I used those binaries for the tested unlock. Verify every SHA-256 hash listed below before flashing anything.
 
 > [!CAUTION]
 > **WARNING: USE AT YOUR OWN RISK**
@@ -22,15 +27,29 @@ This project was inspired by the Chinese SM8735 unlock repository, [2026-Xiaomi-
 
 ## Files used
 
-- `abl.elf` (release asset): engineering ABL written to both slots.
-- `gpt_both4.bin` (release asset): temporary GPT used only during unlock.
-- `original_gpt_both4.bin` (release asset): official GPT to restore after unlock.
-- `Unlocking-SM8735.img` (release asset): unlock payload.
-- `newOS_abl.elf` (release asset): copy of the tested Global `OS3.0.303.0.WOLMIXM` ABL.
+- `abl.elf` (from the original Chinese repository): engineering ABL written to both slots.
+- `gpt_both4.bin` (from the original Chinese repository): temporary GPT used only during unlock.
+- `original_gpt_both4.bin` (from the original Chinese repository): official GPT to restore after unlock.
+- `Unlocking-SM8735.img` (from the original Chinese repository): unlock payload.
+- `newOS_abl.elf` (from the original Chinese repository): copy of the tested Global `OS3.0.303.0.WOLMIXM` ABL.
 - `full_verify_abl.sh` (repository): read-only ABL verifier.
 - `unlocking.sh` (repository): optional interactive automation for sections 1-5 and 7; it requires LSPrivilege temporary root and does not flash a full firmware package.
 - `abl_a.img`, `abl_b.img` (created from your phone below): stock ABL backups, 8,388,608 bytes each. These are not published.
 - Matching stock HyperOS firmware package (not provided): download for `onyx` from [Xiaomi Firmware Updater](https://xmfirmwareupdater.com/hyperos/onyx/). Its `flash_all.sh` performs the firmware flash.
+
+### Original repository filenames
+
+The flat filenames used here correspond to these paths in the original Chinese repository:
+
+| Filename used here | Original repository path |
+| --- | --- |
+| `abl.elf` | `main/onyx/abl.elf` |
+| `gpt_both4.bin` | `main/onyx/gpt_both4.bin` (temporary unlock GPT) |
+| `original_gpt_both4.bin` | `gpt/onyx/gpt_both4.bin` (official restore GPT, renamed here) |
+| `Unlocking-SM8735.img` | `main/Unlocking-SM8735.img` |
+| `newOS_abl.elf` | `newOS_abl.elf` (matches `images/abl.elf` in the tested Global firmware) |
+
+`abl_a.img`, `abl_b.img`, `chk_a.img`, and `chk_b.img` are not from the original repository; they are created from your own phone.
 
 ## 1. Preflight checks
 
