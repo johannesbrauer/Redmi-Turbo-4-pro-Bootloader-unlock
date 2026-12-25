@@ -8,10 +8,12 @@ The scripts, this guide, and the reference hashes are in this repository. The sm
 
 This project was inspired by the Chinese SM8735 unlock repository, [2026-Xiaomi-Bootloader-Unlock-Tool-by-JiGuang](https://github.com/c8e-3d1a/2026-Xiaomi-Bootloader-Unlock-Tool-by-JiGuang---Support-8E5-8E-8G3-8G2-8sG4-8sG3-MTK-X9-X8-). The same general steps should also work on other devices that have a leaked engineering ABL or a leaked engineering ROM, provided the model and product checks, partition size, file hashes, verifier assumptions, temporary-root method, and anti-rollback values are validated for that device first. The `unlocking.sh` script in this repository is specific to `onyx` and must not be used unchanged on another model.
 
+> [!CAUTION]
 > **WARNING: USE AT YOUR OWN RISK**
 >
 > This project, including the guide, scripts, and provided files, is supplied "as is" without warranty of any kind. I am not responsible for any damage, data loss, bricked devices, voided warranties, or other consequences resulting from its use. By continuing, you accept full responsibility for your device and actions.
 
+> [!CAUTION]
 > **CRITICAL**
 > - Unlocking erases all data.
 > - There is no auth-free EDL/firehose for this device. An incorrect ABL or GPT write can hard-brick the phone.
